@@ -1,0 +1,16 @@
+#!/bin/bash
+# Start the screensaver now. With --idle, as the plugin's service runs it,
+# respect Omarchy's own switches: stay-awake, apps playing video, the
+# screensaver toggle and the lock screen.
+here=$(dirname -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")")
+
+if [[ ${1:-} == "--idle" ]]; then
+  omarchy-toggle-enabled screensaver-off && exit 0
+  [[ $(omarchy-shell lock isLocked 2>/dev/null) == "true" ]] && exit 0
+  [[ $(omarchy-shell idle status 2>/dev/null) == *'"enabled":false'* ]] && exit 0
+fi
+
+# One at a time: the lock is held until the screensaver closes.
+exec 9>"${XDG_RUNTIME_DIR:?}/nostr-screensaver.lock"
+flock -n 9 || exit 0
+exec quickshell -p "$here/saver"

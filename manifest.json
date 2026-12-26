@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "derekross.nostr-screensaver",
+  "name": "Nostr Screensaver",
+  "version": "0.1.0",
+  "author": "Derek Ross",
+  "license": "MIT",
+  "description": "A screensaver of falling Nostr event text that forms the ostrich, a relay network, \"cypherpunks write code\" and secp256k1, in your theme's colors.",
+  "kinds": ["service"],
+  "keepLoaded": true,
+  "entryPoints": { "service": "Service.qml" }
+}
