@@ -6,7 +6,9 @@ ShaderEffect {
 
   property real time: 0
   property real sceneSeconds: 26
-  property real cell: 14
+  // Character width: 14 on a 1440-pixel-high screen, scaled to others so the
+  // drawings stay readable, but never too small to see.
+  property real cell: Math.max(8, height * 14 / 1440)
   property vector2d resolution: Qt.vector2d(width, height)
   property color background: "#09050f"
   property color accent: "#a03df0"
