@@ -8,7 +8,9 @@ relay network, "cypherpunks write code" and the secp256k1 curve.
 Colors come from the current theme, so it is purple with Nostr Purple and
 matches any other theme too. Any key, click, scroll or mouse movement closes it.
 
-![Nostr Screensaver](preview.png)
+![Nostr Screensaver](preview.gif)
+
+The preview is sped up: each scene really lasts about 26 seconds.
 
 ## Install
 
